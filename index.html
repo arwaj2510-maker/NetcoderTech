@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+        integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <script src="https://cdn.emailjs.com/dist/email.min.js"></script>
+    <script>
+        (function () {
+            emailjs.init("RAFfrftAbiqeMRXU_");
+        })();
+    </script>
+
+</head>
+
+<body>
+
+    <!-- .---  -->
+    <script>
+        function demo() {
+            const row = document.getElementById('rox').style.display = 'block'
+        }
+        function hide() {
+            document.getElementById('rox').style.display = 'none';
+        }
+    </script>
+
+    <!--  -->
+
+    <div class="rox" id="rox">
+        <button onclick="hide()" class="cross">&times;</button>
+
+        <h1>Book Your Demo class</h1>
+
+        <form id="roxx">
+            <div class="d-1">
+                <div class="form">
+                    <div>
+                        <h3>Name</h3>
+                        <input type="text" placeholder="Your Name" name="name">
+                    </div>
+                    <div>
+                        <h3>Select Date</h3>
+                        <input type="date" class="date" name="date">
+                    </div>
+                    <div>
+                        <h3>Email</h3>
+                        <input type="email" placeholder="Your@gmail.com" name="email">
+                    </div>
+                </div>
+                <div>
+                    <div>
+                        <h3>Select Course</h3>
+                        <select name="course">
+                            <option value="Graphic Designing">Graphic Designing</option>
+                            <option value="Web Designing">Web Designing</option>
+                            <option value="UI & UX Design">UI & UX Design</option>
+                            <option value="2D/3D Animation">2D/3D Animation</option>
+                            <option value="Motion Graphics">Motion Graphics</option>
+                            <option value="Graphics & Web Designing">Graphics & Web Designing</option>
+                            <option value="digital Content Creato">digital Content Creato</option>
+                            <option value="Auto CAD">Auto CAD</option>
+                            <option value="Web Development">Web Development</option>
+                            <option value="Full Stack Development">Full Stack Development</option>
+                            <option value="MERN Stack">MERN Stack</option>
+                            <option value="MEAN Stack">MEAN Stack</option>
+                            <option value="PHP Training">PHP Training</option>
+                            <option value="Wordpress">Wordpress</option>
+                            <option value="Digital Marketing">Digital Marketing</option>
+                            <option value="Social Media Marketing">Social Media Marketing</option>
+                            <option value="Ethical Hacking">Ethical Hacking</option>
+                            <option value="Software engineering with
+                                Python">Software engineering with
+                                Python</option>
+                            <option value="Data Science & Machine Learning">Data Science & Machine Learning</option>
+                            <option value="SEO Course">SEO Course</option>
+                            <option value="System Design & Operating Systems">System Design & Operating Systems</option>
+                        </select>
+                    </div>
+                    <div>
+                        <h3>Your Number</h3>
+                        <input type="text" placeholder="77788-89999" name="number">
+                    </div>
+                    <div>
+                        <h3>Address</h3>
+                        <input type="text" placeholder="Your Full Address" name="address">
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <div class="btn-2">
+                    <h3>Select Slot</h3>
+                    <div name="slot">
+                        <a id="btn1">Morning</a>
+                        <a id="btn2">Evening</a>
+                    </div>
+                </div>
+
+                <input type="hidden" name="slot" id="slotInput" value="">
+
+                <div class="sbmt">
+                    <button type="submit">Submit Your Details</button>
+                </div>
+            </div>
+            <p id="status"></p>
+        </form>
+    </div>
+
+
+    <!-- ----/// -->
+
+    <script>
+
+        document.getElementById("btn1").addEventListener("click", function (e) {
+            e.preventDefault();
+            document.getElementById("slotInput").value = "Morning";
+        });
+
+        document.getElementById("btn2").addEventListener("click", function (e) {
+            e.preventDefault();
+            document.getElementById("slotInput").value = "Evening";
+        });
+
+        document.getElementById("roxx").addEventListener("submit", function (e) {
+            e.preventDefault();
+
+            emailjs.sendForm("service_z1tqlua", "template_t007wds", this)
+                .then(function (response) {
+                    console.log("SUCCESS!", response.status, response.text);
+                    document.getElementById("status").innerHTML = "Message sent successfully!";
+                }, function (error) {
+                    console.log("FAILED...", error);
+                    document.getElementById("status").innerHTML = "Failed to send message. Try again.";
+                });
+
+            this.reset();
+        });
+
+    </script>
+
+    <!-- \\\\ -->
+
+    <script>
+        let btn1 = document.getElementById("btn1");
+        let btn2 = document.getElementById("btn2");
+
+        btn1.addEventListener("click", function () {
+            btn1.style.backgroundColor = "#FB8454";
+            btn1.style.color = "white";
+
+            btn2.style.backgroundColor = "";
+            btn2.style.color = "";
+        });
+
+        btn2.addEventListener("click", function () {
+            btn2.style.backgroundColor = "#FB8454";
+            btn2.style.color = "white";
+
+            btn1.style.backgroundColor = "";
+            btn1.style.color = "";
+        });
+
+    </script>
+
+    <!-- \\\ -->
+
+    <header class="contain">
+        <nav>
+            <div>
+                <a href="https://www.netcoder.in/"> <img src="image/logo.png" alt=""></a>
+            </div>
+            <div class="head">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="course.html">Courses</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="career.html">Career</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+    <ul class="animate">
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+        <div class="container">
+            <div class="para">
+                <h1>Become Job-Ready with Web and Design Skills That Shape the Digital Future</h1>
+                <p>Get hands-on training in web and graphic design, preparing you for creative roles in the industry.
+                </p>
+                <button onclick="demo()">Book Demo Class</button>
+                <a href="contact.html"><span>Contact us</span></a>
+            </div>
+        </div>
+    </ul>
+    <div class="container">
+        <div class="main">
+            <div>
+                <img src="image/Multimedia.png" alt="">
+            </div>
+            <div>
+                <h2>Himachal Pradesh - Where Multimedia Is Latest Trend</h2><br>
+                <p>Himachal Pradesh is embracing the use of multimedia in commerce, tourism, education, and cultural
+                    preservation. Examples of this include virtual tours, interactive information, and films. This
+                    movement is displaying and conserving the state's rich culture and customs while making learning
+                    more enjoyable, travel more immersive, and local businesses more approachable. Multimedia is
+                    transforming the educational landscape by offering students dynamic and captivating materials.
+                    Multimedia is also helping the tourism industry; movies, augmented reality experiences, and virtual
+                    tours make it easier for visitors to see the state's natural beauty and rich cultural legacy.</p>
+            </div>
+        </div>
+    </div>
+    <div class="container">
+        <div class="box">
+            <div>
+                <h1>Have any query </h1>
+                <p>Have you got any inquiries concerning our courses? We are available to assist you! Please get in
+                    touch if
+                    you have any general questions, need help enrolling or would like more information about a
+                    particular
+                    course. We value your educational experience, therefore please don't hesitate to request our
+                    assitance
+                    if needed</p>
+                <a href="contact.html">Contact Us</a>
+            </div>
+            <img src="image/query.png" alt="">
+        </div>
+    </div>
+
+    <!-- --popular-- -->
+
+    <div class=" popular">
+        <h1>Popular courses <span style="color: black;">we offer</span></h1>
+        <p>Take a look at our well-liked courses, which are carefully crafted to improve your abilities. Come explore a
+            world of knowledge with us and set out on a path towards both professional and personal development.</p>
+    </div>
+
+    <!-- slides-- -->
+    <div class="btn">
+        <button id="prev"> ❮ </button>
+        <button id="next"> ❯ </button>
+    </div>
+
+    <div class="carousel">
+        <div class="track" id="track">
+            <div class="slide slide-1 color">
+                <div class="a1">
+                    <div><i class="fa-solid fa-fingerprint" style="color: #fff;"></i></div>
+                    <div>
+                        <h3>Graphic and Web Designing</h3>
+                    </div>
+                </div>
+                <p>Our one-year diploma in web design, UX, and visual communication teaches industry-standard tools
+                    for graphics, responsive sites, and user-friendly interfaces. Build a professional portfolio and
+                    gain real-world experience to excel in web and graphic design.</p>
+
+            </div>
+
+            <div class="slide slide-1">
+                <div class="a1">
+                    <div><i class="fa-solid fa-fingerprint"></i></div>
+                    <div>
+                        <h3>Full Stack Web Development</h3>
+                    </div>
+                </div>
+                <p>This full-stack web development course covers front-end and back-end components for modern web
+                    apps. Students learn essential programming languages, frameworks, and tools to create dynamic,
+                    interactive websites through a comprehensive introduction.</p>
+
+            </div>
+            <div class="slide slide-1">
+                <div class="a1">
+                    <div><i class="fa-solid fa-fingerprint"></i></div>
+                    <div>
+                        <h3>Digitle Marketing</h3>
+                    </div>
+                </div>
+                <p>Ferret out into the fundamentals of digital marketing. Our Digital Marketing course provides a
+                    holistic view of online marketing strategies, covering topics such as content marketing, email
+                    marketing, and analytics. Learn how to create effective campaigns and optimize your digital
+                    presence.</p>
+
+            </div>
+            <div class="slide slide-1">
+                <div class="a1">
+                    <div><i class="fa-solid fa-fingerprint"></i></div>
+                    <div>
+                        <h3>Ethical Hacking</h3>
+                    </div>
+                </div>
+                <p>
+                    Join the ranks of ethical hackers with our specialized course. Understand the methodologies
+                    of
+                    ethical hacking, penetration testing, and vulnerability assessment. Develop the skills
+                    needed to
+                    identify and rectify potential security vulnerabilities, ensuring the robustness of digital
+                    systems.
+                </p>
+
+            </div>
+            <div class="slide slide-1">
+                <div class="a1">
+                    <div><i class="fa-solid fa-fingerprint"></i></div>
+                    <div>
+                        <h3>Data Science</h3>
+                    </div>
+                </div>
+                <p>Initiate a pilgrimage into the world of data with our Data Science course. Learn the
+                    intricacies
+                    of data analysis, visualization, and interpretation. Acquire proficiency in programming
+                    languages like Python and R, and discover the art of transforming raw data into meaningful
+                    insights.</p>
+
+            </div>
+            <div class="slide slide-1">
+                <div class="a1">
+                    <div><i class="fa-solid fa-fingerprint"></i></div>
+                    <div>
+                        <h3>2D & 3D Animation</h3>
+                    </div>
+                </div>
+                <p>
+                    Enter the enchanting world of animation. Whether you're interested in 2D or 3D animation,
+                    our
+                    course provides a comprehensive understanding of animation techniques, storytelling, and
+                    industry-standard software.
+                </p>
+
+            </div>
+            <div class="slide slide-1">
+                <div class="a1">
+                    <div><i class="fa-solid fa-fingerprint"></i></div>
+                    <div>
+                        <h3>Auto CAD</h3>
+                    </div>
+                </div>
+                <p>AutoCAD is a computer-aided design software program used by professionals in fields such as
+                    architecture, interior design, civil engineering, mechanics and electronics. Aspiring
+                    drafters
+                    can complete a certificate program in AutoCAD drafting or enroll in an associate's degree in
+                    drafting and design technology.</p>
+
+            </div>
+            <div class="slide slide-1">
+                <div class="a1">
+                    <div><i class="fa-solid fa-fingerprint"></i></div>
+                    <div>
+                        <h3>Digital Content Creator</h3>
+                    </div>
+                </div>
+                <p>Liberate your creativity in the post-production realm. The Video Editing course teaches you
+                    the
+                    art of storytelling through video. Master industry-standard editing tools and techniques to
+                    transform raw footage into polished, professional videos.</p>
+
+            </div>
+        </div>
+    </div>
+
+
+
+    <script>
+        const track = document.getElementById('track');
+        const slides = document.querySelectorAll('.slide');
+        const prevBtn = document.getElementById('prev');
+        const nextBtn = document.getElementById('next');
+
+        let index = 0;
+        const totalSlides = slides.length;
+
+        function updateSlide() {
+
+            track.style.transform = `translateX(-${index * 33.36}%)`;
+        }
+
+        nextBtn.addEventListener('click', () => {
+            index++;
+            if (index >= totalSlides) {
+                index = 0;
+            };
+            updateSlide(index);
+
+        });
+
+        prevBtn.addEventListener('click', () => {
+            index--;
+            if (index < 0) {
+                index = totalSlides - 1;
+            };
+            updateSlide(index);
+        });
+
+        updateSlide(); 
+    </script>
+
+    <div class="courses">
+        <h1><span style="color: #FB8454;">Who can join </span>our courses?</h1>
+        <p>Our courses are made suitable for all skill levels, from beginners to experts, offering a welcoming and
+            inclusive learning environment for all</p>
+    </div>
+
+    <div class="main2">
+        <div class="student">
+            <h3>Student</h3>
+        </div>
+        <div class="student">
+            <h3>working Professional</h3>
+        </div>
+        <div class="student">
+            <h3> Job Seekers</h3>
+        </div>
+        <div class="student">
+            <h3>content creator</h3>
+        </div>
+    </div>
+    <div class="container">
+        <div class="box2">
+            <div>
+                <img src="image/which-course.png" alt="Have any query">
+            </div>
+            <div>
+                <h1>Not sure what course to pick ?</h1>
+                <p>Having trouble deciding on a course? Let us lead the way! Depending on your interests and
+                    professional objectives, our staff may assist you in selecting the best course. Don't let doubt stop
+                    you get in touch with us for personalised advice on choosing the best path for you.</p>
+                <a href="contact.html">Contact Us</a>
+            </div>
+        </div>
+    </div>
+    <div class="choose">
+        <h2>Why Choose</h2>
+        <h2><span style="color: #FB8454;">Netcoder Technology ?</span></h2>
+        <p>Learn what makes Netcoder Technology different. Our courses are intended to uplift, instruct, and empower
+            students, guaranteeing a fulfilling and meaningful educational experience.</p>
+    </div>
+
+    <div class="expert container">
+        <div class="xyz">
+            <div class="abc">
+                <div><i class="fa-solid fa-circle-check"></i></div>
+                <div>
+                    <h3>Expert Guidance</h3>
+                    <p> Our experienced mentors are dedicated to guiding you through every step of your learning
+                        journey,
+                        providing valuable insights and expertise.</p>
+                </div>
+            </div>
+            <div class="abc">
+                <div><i class="fa-solid fa-circle-check"></i></div>
+                <div>
+                    <h3>Hands-On Experience</h3>
+                    <p>Immerse yourself in practical learning experiences that bridge the gap between theory and
+                        real-world
+                        application, preparing you for success.</p>
+                </div>
+            </div>
+            <div class="abc">
+                <div><i class="fa-solid fa-circle-check"></i></div>
+                <div>
+                    <h3>Comprehensive Curriculum</h3>
+                    <p>Our carefully crafted curriculum covers a wide range of topics, ensuring a thorough understanding
+                        of
+                        the subject matter.</p>
+                </div>
+            </div>
+            <div class="abc">
+                <div><i class="fa-solid fa-circle-check"></i></div>
+                <div>
+                    <h3>Flexible Learning</h3>
+                    <p>Tailor your learning experience to suit your schedule and learning style with flexible options
+                        that
+                        fit your needs.</p>
+                </div>
+            </div>
+            <div class="abc">
+                <div><i class="fa-solid fa-circle-check"></i></div>
+                <div>
+                    <h3>Career Opportunities</h3>
+                    <p>Explore a multitude of career paths and opportunities supported by our network and resources to
+                        help you achieve your professional goals.</p>
+                </div>
+            </div>
+        </div>
+        <div class="imgg">
+            <img src="image/why-us.png" alt="">
+        </div>
+    </div>
+
+    <div class="latest">
+        <h2>Latest <span style="color: #FB8454;">Blogs</span></h2>
+        <p>Visit our blog to discover comprehensive information, practical advice, and the latest trends with our
+            interesting information, stay informed and inspired.</p>
+    </div>
+
+    <div class="blogs container">
+        <div class="blog-col">
+            <div class="blog-card">
+                <img src="image/typography-blog.png" alt="">
+                <a href="typography-blog.html">
+                    <h5>How can typography be used effectively in branding and social media graphics?</h5>
+                </a>
+                <div>
+                    <small>#Graphic Designing</small> <small>#Web Designing</small> <small>#UX & UI Designing</small>
+                </div>
+            </div>
+            <!--  -->
+            <div class="blog-card">
+                <img src="image/web-blog.png" alt="">
+                <a href="web-dev-blog.html">
+                    <h5>How is Artificial Intelligence (AI) shaping the future of web development?</h5>
+                </a>
+                <div>
+                    <small>#Web Development</small> <small>#Web Designing</small> <small>#AI</small>
+                </div>
+            </div>
+            <!--  -->
+            <div class="blog-card">
+                <img src="image/trends.png" alt="">
+                <a href="graphics-trend-blog.html">
+                    <h5>Top Graphic Design Trends to Watch in 2024 </h5>
+                </a>
+                <div>
+                    <small>#Graphic Designing</small> <small>#Web Designing</small> <small>#UX & UI
+                        Designing</small>
+                </div>
+            </div>
+        </div>
+        <div class="btnn">
+            <a href="blog.html">Read All Blogs</a>
+        </div>
+    </div>
+
+    <!-- ---footer-- -->
+
+    <footer>
+        <div class="updates">
+            <h1>Keep Up With Our Latest Updates</h1>
+            <p>Stay connected with our latest news and updates. Be the first to know about new courses, exclusive
+                offers, and exciting announcements by subscribing to our newsletter.</p>
+        </div>
+        <div class="input">
+            <input type="text" placeholder="Email Address">
+            <button>Subscribe</button>
+        </div>
+
+        <div class="links">
+            <div class="quick">
+                <ul>
+                    <h3>Quick Links</h3>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="privacy/privacy.html">Privacy & Policy</a></li>
+                </ul>
+            </div>
+            <div class="quick">
+                <ul>
+                    <h3>Top Courses</h3>
+                    <li><a href="">Full Stack Development</a></li>
+                    <li><a href="">Graphics & Web Designing</a></li>
+                    <li><a href="">MERN Stack</a></li>
+                    <li><a href="">MEAN Stack</a></li>
+                    <li><a href="">Python Course</a></li>
+                </ul>
+            </div>
+            <div class="quick">
+                <ul>
+                    <h3>Features</h3>
+                    <li><a href="">Graphic Designing</a></li>
+                    <li><a href="">Animation</a></li>
+                    <li><a href="">UI & UX Design</a></li>
+                    <li><a href="">Digital Marketing</a></li>
+                    <li><a href="">Content Creation</a></li>
+                </ul>
+            </div>
+            <div class="quick">
+                <ul>
+                    <h3>Professional Training</h3>
+                    <li><a href="">Data Science & Machine Learning</a></li>
+                    <li><a href="">Data Science & Business Analytics</a></li>
+                    <li><a href="">System Design & Operating System</a></li>
+                    <li><a href="">Cyber Security</a></li>
+                    <li><a href="">Ethical Hacking</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            <div class="txt">
+                <p>Copyright ©2024 All rights reserved by ♥ <span style="color: #f28136;">Netcoder Technology</span></p>
+            </div>
+            <div class="icons">
+                <a href="https://www.facebook.com/netcodertechnology/"><i class="fa-brands fa-square-facebook"></i></a>
+                <a href="https://www.instagram.com/netcodertechnology/"><i
+                        class="fa-brands fa-square-instagram"></i></a>
+                <a href="https://www.youtube.com/@netcodertechnology"><i class="fa-brands fa-square-youtube"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <div class="last">
+        <h3>Powered by Decorder solution</h3>
+    </div>
+</body>
+
+</html>

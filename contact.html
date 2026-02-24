@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="contackBtn.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+        integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <script src="https://cdn.emailjs.com/dist/email.min.js"></script>
+    <script>
+        (function () {
+            emailjs.init("RAFfrftAbiqeMRXU_");
+        })();
+    </script>
+</head>
+
+<body>
+    <header class="contain">
+        <nav>
+            <div>
+                <a href="https://www.netcoder.in/"> <img src="image/logo.png" alt=""></a>
+            </div>
+            <div class="head">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="course.html">Courses</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="career.html">Career</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- animation-- -->
+
+    <ul class="animate">
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+        <div class="para">
+            <h1>CONTACT</h1>
+            <p>HOME / CONTACT</p>
+        </div>
+    </ul>
+
+
+    <div class="main">
+        <div>
+            <div class="box-1">
+                <div class="b1">
+                    <i class="fa-solid fa-location-dot"></i>
+                </div>
+                <div>
+                    <div>
+                        <h3>Office</h3>
+                    </div>
+                    <div>
+                        <h4>Dharamshala Branch Office</h4>
+                        <p>Near Govt. ITI , above Gramin Bank Dari,
+                            Dharamshala (176057)</p>
+                    </div>
+                    <div>
+                        <h4>Hamirpur Branch Office</h4>
+                        <p>2nd Floor, Vinay Traders,
+                            Nadaun Chowk, Hamirpur (177001)</p>
+                    </div>
+                </div>
+            </div>
+            <div class="box-1">
+                <div class="b1">
+                    <i class="fa-solid fa-phone"></i>
+                </div>
+                <div>
+                    <h3>Phone</h3>
+                    <p>Mon to Sat 10 am to 5 pm</p>
+                    <h4>+91 9816732055, 7590832055</h4>
+                </div>
+            </div>
+            <div class="box-1">
+                <div class="b1">
+                    <i class="fa-solid fa-message"></i>
+                </div>
+                <div>
+                    <h3>Chat to us</h3>
+                    <p>Send us your query anytime!</p>
+                    <h4>info@netcoder.in</h4>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- \\\\ -->
+
+        <div class="box-2 hidden" id="step2">
+            <h1>Tell us about yourself</h1>
+            <form id="userForm">
+                <input type="text" placeholder="Your Name" name="name"><br>
+                <input type="number" placeholder="Mobile Number" name="number"><br>
+                <input type="text" placeholder="Email" name="email"><br>
+                <input type="text" placeholder="Address" name="address"><br>
+                <input type="text" placeholder="Message" name="message"><br>
+                <button type="submit">Submit</button>
+            </form>
+            <p id="status"></p>
+        </div>
+
+        <div class="box-2" id="step1">
+            <div>
+                <img src="image/contact-form.png" alt="">
+            </div>
+            <h2>Let us know what are
+                you want learn ?</h2>
+            <select name="" id="course">
+                <option value="opt1">Graphic Designingr</option>
+                <option value="opt2">Web Designing</option>
+                <option value="opt3">UI & UX Design</option>
+                <option value="opt4">2D/3D Animation</option>
+                <option value="opt5">Motion Graphics</option>
+                <option value="opt6">Graphics & Web Designing</option>
+                <option value="opt7">digital Content Creato</option>
+                <option value="opt8">Auto CAD</option>
+                <option value="opt9">Web Development</option>
+                <option value="opt10">Full Stack Development</option>
+                <option value="opt11">MERN Stack</option>
+                <option value="opt12">MEAN Stack</option>
+                <option value="opt13">PHP Training</option>
+                <option value="opt14">Wordpress</option>
+                <option value="opt15">Digital Marketing</option>
+                <option value="opt16">Social Media Marketing</option>
+                <option value="opt17">Ethical Hacking</option>
+                <option value="opt18">Software engineering with
+                    Python</option>
+                <option value="opt19">Data Science & Machine Learning</option>
+                <option value="opt20">SEO Course</option>
+                <option value="opt21">System Design & Operating Systems</option>
+            </select>
+            <button onclick="goToStep2()">Continue</button>
+        </div>
+    </div>
+
+    <script>
+        function goNext() {
+            const course = document.getElementById("course").value;
+            localStorage.setItem("selectedCourse", course);
+            window.location.href = "form.html"; // step2 page
+        }
+
+        document.getElementById("userForm").addEventListener("submit", function (e) {
+            e.preventDefault();
+
+            emailjs.sendForm("service_poca9dq", "template_m3dqbwo", this)
+                .then(function (response) {
+                    console.log("SUCCESS!", response.status, response.text);
+                    document.getElementById("status").innerHTML = "Message sent successfully!";
+                }, function (error) {
+                    console.log("FAILED...", error);
+                    document.getElementById("status").innerHTML = "Failed to send message. Try again.";
+                });
+
+            this.reset();
+        });
+    </script>
+
+    <script>
+        let selectedCourse = ""; // Step1 ka course
+
+        // Step2 show karna
+        function goToStep2() {
+            selectedCourse = document.getElementById("course").value;
+            document.getElementById("step1").classList.add("hidden");
+            document.getElementById("step2").classList.remove("hidden");
+        }
+
+        // Step2 form submit
+        document.getElementById("userForm").addEventListener("submit", function (e) {
+            e.preventDefault();
+
+            // User details collect
+            let name = document.getElementById("name").value;
+            let mobile = document.getElementById("mobile").value;
+            let email = document.getElementById("email").value;
+            let address = document.getElementById("address").value;
+            let message = document.getElementById("message").value;
+
+            // Data object
+            let formData = {
+                course: selectedCourse,
+                name: name,
+                mobile: mobile,
+                email: email,
+                address: address,
+                message: message
+            };
+
+            // Console pe show karega
+            console.log("Form Data:", formData);
+
+            // Example: Page pe show karna
+            alert(
+                "Course: " + formData.course + "\n" +
+                "Name: " + formData.name + "\n" +
+                "Mobile: " + formData.mobile + "\n" +
+                "Email: " + formData.email + "\n" +
+                "Address: " + formData.address + "\n" +
+                "Message: " + formData.message
+            );
+        });
+
+    </script>
+
+    <!-- footer--- -->
+
+    <footer>
+        <div class="updates">
+            <h1>Keep Up With Our Latest Updates</h1>
+            <p>Stay connected with our latest news and updates. Be the first to know about new courses, exclusive
+                offers, and exciting announcements by subscribing to our newsletter.</p>
+        </div>
+        <div class="input">
+            <input type="text" placeholder="Email Address">
+            <button>Subscribe</button>
+        </div>
+
+        <div class="links">
+            <div class="quick">
+                <ul>
+                    <h3>Quick Links</h3>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="privacy/privacy.html">Privacy & Policy</a></li>
+                </ul>
+            </div>
+            <div class="quick">
+                <ul>
+                    <h3>Top Courses</h3>
+                    <li><a href="">Full Stack Development</a></li>
+                    <li><a href="">Graphics & Web Designing</a></li>
+                    <li><a href="">MERN Stack</a></li>
+                    <li><a href="">MEAN Stack</a></li>
+                    <li><a href="">Python Course</a></li>
+                </ul>
+            </div>
+            <div class="quick">
+                <ul>
+                    <h3>Features</h3>
+                    <li><a href="">Graphic Designing</a></li>
+                    <li><a href="">Animation</a></li>
+                    <li><a href="">UI & UX Design</a></li>
+                    <li><a href="">Digital Marketing</a></li>
+                    <li><a href="">Content Creation</a></li>
+                </ul>
+            </div>
+            <div class="quick">
+                <ul>
+                    <h3>Professional Training</h3>
+                    <li><a href="">Data Science & Machine Learning</a></li>
+                    <li><a href="">Data Science & Business Analytics</a></li>
+                    <li><a href="">System Design & Operating System</a></li>
+                    <li><a href="">Cyber Security</a></li>
+                    <li><a href="">Ethical Hacking</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            <div class="txt">
+                <p>Copyright ©2024 All rights reserved by ♥ <span style="color: #f28136;">Netcoder Technology</span></p>
+            </div>
+            <div class="icons">
+                <i class="fa-brands fa-square-facebook"></i>
+                <i class="fa-brands fa-square-instagram"></i>
+                <i class="fa-brands fa-square-youtube"></i>
+            </div>
+        </div>
+    </footer>
+
+    <div class="last">
+        <h3>Powered by Decorder solution</h3>
+    </div>
+</body>
+
+</html>
